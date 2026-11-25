@@ -84,7 +84,7 @@ def _(mo):
     /// details | Step by step
 
     1. Do the reading (about 25 minutes).
-    2. Write short answers to the five prompts before class.
+    2. Write short answers to the six prompts before class.
     3. After the discussion, write your half page. You may use your AI tool to challenge your draft:
        > Here is my short position on what should never be automated in my healthcare data project: [paste]. Argue the opposite side as strongly as you can. Don't rewrite my page.
     4. Revise it. AI can help with the drafting, but the positions and the reasons must be yours. You'll defend them in discussion.
@@ -125,12 +125,14 @@ def _(mo):
 
     **Automation bias** is the tendency to over-rely on automated advice: accepting it when it's wrong, or not looking for what it missed. This week's reading, a systematic review of decision-support studies with a focus on healthcare, found it is a recognized effect, and that training and **emphasizing user accountability** are among the things that reduce it. In this course, accountability has a concrete form: the human sign-off on every deliverable. This week you decide what it should mean for your project.
 
+    Fairfield's Jesuit tradition puts the same point in terms of persons. In his 2026 encyclical on AI, *Magnifica Humanitas*, Pope Leo XIV writes that AI systems "do not judge good and evil, grasp the ultimate meaning of situations, or bear responsibility for consequences" (no. 99), and he describes accountability as "the possibility of identifying who must 'account' for decisions, justify them, monitor them, and, when necessary, challenge them and remedy any harm caused" (no. 105). You don't have to share the faith behind the document to test your sign-off against that definition.
+
     ///
 
     /// details | In class (seminar, no build)
 
     - Four mini-seminars: four classmates each bring a view on the human role in healthcare data (15 minutes each, including the discussion they lead). Read their handouts before class.
-    - Then two rounds of discussion on the prompts below: prompts 1 and 2 in breakouts, prompts 3–5 as a whole class. Come with a short written answer to each prompt.
+    - Then two rounds of discussion on the prompts below: prompts 1 and 2 in breakouts, prompts 3–6 as a whole class. Come with a short written answer to each prompt.
 
     **Discussion prompts**
 
@@ -139,12 +141,14 @@ def _(mo):
     3. **Who signs.** In a real hospital or health department, who should sign off on a number before it reaches a decision-maker: the analyst, a clinician, a privacy officer, a manager? What does each one know that the others don't?
     4. **Speed vs. checking.** The reading names time pressure and workload as conditions that make over-reliance more likely. Where in a real analytics job would that pressure show up, and what would you protect from it?
     5. **The PHI line.** Your course data is public and aggregate. If your project moved to real patient data at work, which steps would change hands, and who would have to approve them?
+    6. **The people behind the number.** Pick one number in your app. Who are the people it counts, and who is missing from it? If the number is wrong, or right but used badly, who is harmed, and who could they go to? *Magnifica Humanitas* says accountability means someone can be identified to justify a decision, be challenged on it, and "remedy any harm caused" (no. 105). Does your sign-off reach that far?
 
     ///
 
     /// details | Going further
 
     - Read Gu et al. (2024) on how analysts verify AI-assisted analyses (see [the readings page](https://molab.marimo.io/github/fairfield-dolan-healthcare-analytics/healthcare-analytics-course-data/blob/main/course2027/notebooks/readings.py)) and compare their participants' checks with the ones you've used so far.
+    - Read nos. 97–111 of *Magnifica Humanitas*, the section headed "Artificial intelligence" (about 12 minutes; see [the readings page](https://molab.marimo.io/github/fairfield-dolan-healthcare-analytics/healthcare-analytics-course-data/blob/main/course2027/notebooks/readings.py)). Find one sentence you agree with and one you'd push back on, and bring both to the discussion.
 
     ///
 

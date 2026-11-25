@@ -118,6 +118,7 @@ def _(mo):
     ## 5. Intended use
 
     - Who should use this, for what decision:
+    - Who the numbers describe (which patients or residents), and who could be helped or harmed by that decision:
     """)
     return
 

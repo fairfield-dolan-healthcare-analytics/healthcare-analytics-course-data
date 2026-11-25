@@ -82,6 +82,16 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
+    ## The people behind the numbers
+
+    Fairfield is a Jesuit university, and it values *cura personalis*, care of the whole person. In this course that means two things. The data is aggregate, but every row stands for patients and neighbors, so for any number ask who it describes, who is missing, and who could be helped or harmed by how it is used. And it applies to you: the work is sized to be done well, and being stuck is something to say out loud, not hide. The [syllabus](https://molab.marimo.io/github/fairfield-dolan-healthcare-analytics/healthcare-analytics-course-data/blob/main/course2027/notebooks/syllabus.py) says more, including how the course connects to Pope Leo XIV's 2026 encyclical on AI, *Magnifica Humanitas*.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
     ## The standard: defend every number
 
     For any number you show, you should be able to say:

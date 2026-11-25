@@ -112,6 +112,7 @@ def _(mo):
     - HIPAA Safe Harbor vs. Expert Determination (week 7)
     - An algorithm that under-served patients it was meant to help (Obermeyer et al., 2019) (week 9)
     - A widely used sepsis prediction model, tested outside the hospitals that built it (week 9)
+    - What Pope Leo XIV's 2026 encyclical on AI, *Magnifica Humanitas*, asks of people who build and use these systems, tested against your own project (week 9)
     - Where AI chat tools fail on health questions, and how anyone would know (week 10)
     """)
     return

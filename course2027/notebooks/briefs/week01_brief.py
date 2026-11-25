@@ -124,6 +124,7 @@ def _(mo):
     /// details | In class
 
     - Tour of the public sources the course uses (CMS hospital files, CDC county files) and the data rule: public, aggregate data only, and no PHI.
+    - Why the course is taught this way at a Jesuit university: the people behind the numbers, and who answers for them (see "This course and Fairfield's Jesuit mission" in the [syllabus](https://molab.marimo.io/github/fairfield-dolan-healthcare-analytics/healthcare-analytics-course-data/blob/main/course2027/notebooks/syllabus.py)).
     - Open the week 1 notebook in molab and run it top to bottom together.
     - Breakouts: make a first chart and share the link with your group.
     - Before you leave: choose your week for a **mini-seminar**, a 15-minute session you'll run on a topic you propose (see the [mini-seminar guide](https://molab.marimo.io/github/fairfield-dolan-healthcare-analytics/healthcare-analytics-course-data/blob/main/course2027/notebooks/templates/mini_seminar.py)). Sign up in the class channel; slots are first come, first served. If you take a week 4 slot, your topic proposal is due before the week 2 class.

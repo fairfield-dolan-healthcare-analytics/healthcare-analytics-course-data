@@ -78,6 +78,25 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
+    ## This course and Fairfield's Jesuit mission
+
+    Fairfield is a Jesuit, Catholic university. Its [mission statement](https://www.fairfield.edu/about/mission-values-and-history/index.html) "celebrates the God-given dignity of every human person", and as a Jesuit school it values [*cura personalis*](https://www.fairfield.edu/about/jesuit-and-catholic-identity/), "often translated as 'care of the whole person.'" The university welcomes "individuals of all beliefs and traditions", and so does this course. You don't need to share the faith behind these ideas to work with them, and you are free to argue with them.
+
+    In a healthcare analytics course, the mission comes down to four habits:
+
+    - **Remember who the numbers are about.** A readmission rate counts patients who were back in a hospital within 30 days. A county diabetes estimate describes people's neighbors. We work only with aggregate data, but every row stands for people, and some people are missing from it.
+    - **A person answers for every number.** The course standard, that you direct the AI and defend every number, keeps responsibility with a human being and not with a tool.
+    - **Ask who benefits.** For any use of your data, ask who it helps, who it could harm, and whether the people with the least can be seen in it at all.
+    - **Care for the whole person includes you.** The weekly work is sized so you can do it well alongside a job and a life. If something outside class is getting in the way, tell the instructor early.
+
+    In May 2026, Pope Leo XIV published the encyclical [*Magnifica Humanitas*](https://www.vatican.va/content/leo-xiv/en/encyclicals/documents/20260515-magnifica-humanitas.html), on safeguarding the human person in the time of artificial intelligence. It does not reject technology: "Technology should not be considered, in itself, as a force antagonistic to humanity" (no. 4). It asks who answers for what AI systems do, and calls accountability "the possibility of identifying who must 'account' for decisions, justify them, monitor them, and, when necessary, challenge them and remedy any harm caused" (no. 105). And it says that educating people about AI "involves teaching them to decide when and for what purpose it ought not to be used" (no. 140). That sentence describes much of what you will practice here. The encyclical's section on AI is an optional reading for week 9, and we take up one of its questions in that night's discussion.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
     ## What you will be able to do
 
     By the end of the course you will be able to:
