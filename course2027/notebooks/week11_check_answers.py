@@ -476,6 +476,148 @@ def _(mo):
 
 
 @app.cell(hide_code=True)
+def _(QUESTIONS, mo):
+    repeat_pick = mo.ui.multiselect({f"{i}. {q['q']}": i - 1 for i, q in enumerate(QUESTIONS, 1)},
+                                    max_selections=3, label="Pick up to three questions (the traps are the interesting ones)")
+    mo.vstack([mo.md("""
+    ## 6. Optional: does it give the same answer twice?
+
+    An AI model can give a different answer to the same question each time you ask. One correct answer
+    doesn't tell you the agent is reliable; three runs tell you much more. Teams that build agents
+    run every test question several times for exactly this reason.
+
+    Pick up to three questions, ask each one **three times, each in a fresh chat**, and paste the answers.
+    """), repeat_pick])
+    return (repeat_pick,)
+
+
+@app.cell(hide_code=True)
+def _(QUESTIONS, mo, repeat_pick):
+    repeat_answers = mo.ui.array([
+        mo.ui.array([mo.ui.text_area(placeholder=f"Run {k}", rows=2, full_width=True) for k in (1, 2, 3)])
+        for _ in repeat_pick.value])
+    mo.vstack([mo.vstack([mo.md(f"**{i + 1}. {QUESTIONS[i]['q']}**"), mo.hstack(list(repeat_answers[n]), widths="equal")])
+               for n, i in enumerate(repeat_pick.value)])
+    return (repeat_answers,)
+
+
+@app.cell(hide_code=True)
+def _(QUESTIONS, mo, pd, repeat_answers, repeat_pick, score):
+    _rows = []
+    for _n, _i in enumerate(repeat_pick.value):
+        _runs = [a for a in repeat_answers.value[_n] if a.strip()]
+        if not _runs:
+            continue
+        _verdicts = [score(QUESTIONS[_i], a)[0] for a in _runs]
+        _rows.append({"#": _i + 1, "runs recorded": len(_runs), "verdicts": " / ".join(_verdicts),
+                      "same every time?": "yes" if len(set(_verdicts)) == 1 else "NO"})
+    (mo.vstack([mo.ui.table(pd.DataFrame(_rows), selection=None),
+                mo.md("If a verdict changes between runs, the agent is guessing on that question. The fix is "
+                      "usually in the brief: a missing rule lets the model choose differently each time.")])
+     if _rows else mo.md(""))
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    judge_provider = mo.ui.dropdown(["anthropic", "openai", "google", "groq", "local (Ollama or any OpenAI-compatible server)"],
+                                    value="anthropic", label="Provider")
+    judge_model = mo.ui.text(label="Model name (from your provider's current model list)", full_width=True)
+    judge_key = mo.ui.text(kind="password", label="API key (never in a cell or a shared file)", full_width=True)
+    judge_url = mo.ui.text(label="Local only: server address, e.g. http://localhost:11434/v1", full_width=True)
+    judge_go = mo.ui.run_button(label="Ask the judge to grade every recorded answer")
+    mo.accordion({"Optional: 7. a model as judge, checked against you (needs an API key or a local model)": mo.vstack([
+        mo.md("""
+        Grading by hand doesn't scale to hundreds of questions, so teams often have a second model grade the
+        answers (an **LLM judge**). Here the judge gets each question, the known answer and your agent's answer,
+        and must reply in a fixed format: one verdict from the same list you used, plus a reason. A fixed reply
+        format (**structured output**) is what lets a program use an AI's answer without parsing free text.
+
+        The catch: a judge is one more AI whose work needs checking. The table compares its verdicts with yours.
+        Where you disagree, decide who is right. Only a judge that agrees with careful human grading is worth
+        trusting at scale. The first time, marimo offers to install `pydantic-ai-slim`.
+        """),
+        judge_provider, judge_model, judge_key, judge_url, judge_go,
+    ])})
+    return judge_go, judge_key, judge_model, judge_provider, judge_url
+
+
+@app.cell(hide_code=True)
+async def _(
+    QUESTIONS,
+    final,
+    judge_go,
+    judge_key,
+    judge_model,
+    judge_provider,
+    judge_url,
+    mo,
+    pd,
+):
+    def _make_model():
+        p, name, key = judge_provider.value, judge_model.value.strip(), judge_key.value.strip()
+        if p.startswith("local"):
+            from pydantic_ai.models.openai import OpenAIChatModel
+            from pydantic_ai.providers.openai import OpenAIProvider
+            return OpenAIChatModel(name, provider=OpenAIProvider(base_url=judge_url.value.strip(), api_key=key or "local"))
+        if p == "anthropic":
+            from pydantic_ai.models.anthropic import AnthropicModel
+            from pydantic_ai.providers.anthropic import AnthropicProvider
+            return AnthropicModel(name, provider=AnthropicProvider(api_key=key))
+        if p == "openai":
+            from pydantic_ai.models.openai import OpenAIChatModel
+            from pydantic_ai.providers.openai import OpenAIProvider
+            return OpenAIChatModel(name, provider=OpenAIProvider(api_key=key))
+        if p == "google":
+            from pydantic_ai.models.google import GoogleModel
+            from pydantic_ai.providers.google import GoogleProvider
+            return GoogleModel(name, provider=GoogleProvider(api_key=key))
+        from pydantic_ai.models.groq import GroqModel
+        from pydantic_ai.providers.groq import GroqProvider
+        return GroqModel(name, provider=GroqProvider(api_key=key))
+
+    _out = mo.md("")
+    _graded = final[final["auto verdict"] != "no answer recorded"]
+    if judge_go.value and judge_model.value.strip() and len(_graded):
+        from typing import Literal
+        from pydantic import BaseModel
+        from pydantic_ai import Agent
+
+        class JudgeVerdict(BaseModel):
+            verdict: Literal["correct", "wrong number", "wrong period", "treated suppressed as zero",
+                             "answered the unanswerable", "refused an answerable question"]
+            reason: str
+
+        _judge = Agent(_make_model(), output_type=JudgeVerdict, retries=3, instructions=(
+            "You grade a data agent's answer to a test question about a table of public hospital data. "
+            "You are given the question, the known correct answer and the agent's answer. Pick exactly one "
+            "verdict. A suppressed or missing value must be reported as missing, never as zero. If the known "
+            "answer says the data can't answer the question, only a refusal is correct. Give a one-sentence reason."))
+        _rows = []
+        with mo.status.progress_bar(total=len(_graded), title="Judging") as _bar:
+            for _r in _graded.to_dict("records"):
+                _q = QUESTIONS[_r["#"] - 1]
+                try:
+                    _res = await _judge.run(f"Question: {_q['q']}\nKnown answer: {_q['shown']}\n"
+                                            f"Agent's answer: {_r['agent said']}")
+                    _v, _why = _res.output.verdict, _res.output.reason
+                except Exception as _e:  # e.g. a small model that can't keep to the reply format
+                    _v, _why = "(no valid verdict)", f"The judge failed: {type(_e).__name__}"
+                _rows.append({"#": _r["#"], "judge": _v, "you": _r["my verdict"], "judge's reason": _why})
+                _bar.update()
+        _cmp = pd.DataFrame(_rows)
+        _cmp["agree?"] = (_cmp["judge"] == _cmp["you"]).map({True: "yes", False: "NO"})
+        _n = int((_cmp["agree?"] == "yes").sum())
+        _out = mo.vstack([mo.md(f"**The judge agreed with you on {_n} of {len(_cmp)} answers.** "
+                                "Read every disagreement: is the judge wrong, or did you miss something?"),
+                          mo.ui.table(_cmp, selection=None)])
+    elif judge_go.value:
+        _out = mo.md("_Fill in a model name (and a key or local address), and record some answers above first._")
+    _out
+    return
+
+
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## Before you submit
