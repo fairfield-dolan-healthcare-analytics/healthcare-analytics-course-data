@@ -155,7 +155,7 @@ def _(mo):
 
     - **Free tools cover all required work.**
     - **marimo is where your work runs.** Every course notebook is a marimo notebook. Run it on **molab** (marimo's free hosted service), or on your own computer if you prefer ([working locally](https://molab.marimo.io/github/fairfield-dolan-healthcare-analytics/healthcare-analytics-course-data/blob/main/course2027/notebooks/working_locally.py), optional). marimo can also run a notebook as an app, and that is how you'll build and share yours.
-    - **Any AI assistant** (ChatGPT, Muse, Claude, or another) to write and explain code. Each brief includes ready-to-paste prompts.
+    - **Any AI assistant** (molab's built-in AI panel, ChatGPT, Muse, Claude, or another) to write and explain code. Each brief includes ready-to-paste prompts.
     - **Claude Code** is optional (paid). Some power-ups use it, but nothing required does. It runs on your own computer and can connect to a molab notebook: see [coding agents and working locally](https://molab.marimo.io/github/fairfield-dolan-healthcare-analytics/healthcare-analytics-course-data/blob/main/course2027/notebooks/working_locally.py).
     """)
     return
@@ -170,8 +170,9 @@ def _(mo):
 
     1. **Open** the link. You see a read-only preview with the results already shown, so you can read ahead without running anything.
     2. **Run it** with your own choices: open the **Preview** menu at the top left, choose **Server**, click **Run on server**, then click the yellow **▶** button at the bottom right to run the cells. This runs on a temporary server and saves nothing. The banner at the top says so.
-    3. **Keep your work**: click **Fork** (on the preview) or **Save a copy** (while it runs). The copy goes into your own molab workspace, and that's the version you submit or share. You need a free molab account for this.
-    4. **Share**: in your copy, click **Share**, then **Copy Notebook URL** (classmates see your notebook and can run it) or **Copy App URL** (the same notebook as an app, with the code hidden). Anyone who has the link can open it, but it isn't listed anywhere. Always test a link in a private browser window before you submit it.
+    3. **Ask the AI built into molab** (free, no API key): click the robot icon in the left sidebar to open the **AI** panel. If it says *No AI provider configured*, click **Edit AI settings** and set **Chat Model** to any of the **Weights & Biases** models. Type `@` and a table name, such as `@hospitals`, so it can see the table's columns, and click **Add to Notebook** on code you want to keep. Its answers come from open-source models run by Weights & Biases, so the data rule applies here too. Any other AI chat also works: copy and paste instead.
+    4. **Keep your work**: click **Fork** (on the preview) or **Save a copy** (while it runs). The copy goes into your own molab workspace, and that's the version you submit or share. You need a free molab account for this.
+    5. **Share**: in your copy, click **Share**, then **Copy Notebook URL** (classmates see your notebook and can run it) or **Copy App URL** (the same notebook as an app, with the code hidden). Anyone who has the link can open it, but it isn't listed anywhere. Always test a link in a private browser window before you submit it.
 
     Good to know:
     - An idle notebook shuts down after about 90 minutes. Your code and anything you uploaded through molab's file browser are kept. Files uploaded through a notebook's upload button are not, so keep your exported CSVs on your own computer and upload them again when a brief asks.

@@ -406,8 +406,10 @@ def _(mo):
     mo.md(r"""
     ## 4. Make it yours: Ask your AI
 
-    Paste one of these into the AI tool you use, together with the code of the cell you want changed
-    (in molab or `marimo edit`, show the code of a cell with its "show code" toggle).
+    Paste one of these into molab's **AI** panel (robot icon, left sidebar) and type `@charted` so it can
+    see the table. Click **Add to Notebook** on the code it gives you, then delete the old cell once the new
+    one works. With another AI tool, paste the code of the cell you want changed along with the prompt
+    (show it with the cell's "show code" toggle).
 
     > *"This is a marimo notebook cell that draws an Altair chart from a pandas DataFrame called `charted`.
     > Change it to a bar chart of the median of `cms_score` by `state`, one bar per state, sorted high to

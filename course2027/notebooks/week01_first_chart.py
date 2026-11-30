@@ -136,8 +136,9 @@ def _(mo):
     and write down **the question you want your aggregator to answer** this term.
 
     You do not need to write code. Pick options with the controls below. When you want something
-    the notebook doesn't do yet, use an **Ask your AI** box: copy the prompt into the AI tool of your
-    choice, paste its code into a new cell, and then check its answer against the numbers on screen.
+    the notebook doesn't do yet, use an **Ask your AI** box: paste the prompt into molab's **AI** panel
+    (robot icon, left sidebar) or any AI tool you like, add its code as a new cell, and then check its
+    answer against the numbers on screen.
 
     *Data rule from day one: only public, aggregate data goes into any AI tool. No patient data,
     no passwords.*
@@ -257,7 +258,10 @@ def _(counts, group_pick, mo, state_pick):
 @app.cell(hide_code=True)
 def _(mo):
     mo.callout(mo.md(r"""
-    **Ask your AI** — copy this prompt, paste the code it gives you into a new cell below.
+    **Ask your AI** — paste this prompt into molab's **AI** panel (robot icon, left sidebar; the first time,
+    pick a Weights & Biases model under **Edit AI settings** → **Chat Model**). Type `@hospitals` so it can see
+    the table, and click **Add to Notebook** on the code it gives you. Any other AI chat works too: paste its
+    code into a new cell below.
 
     ```text
     I have a marimo notebook with a pandas DataFrame called `hospitals` (CMS Hospital General

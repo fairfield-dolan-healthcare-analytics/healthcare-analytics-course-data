@@ -85,9 +85,10 @@ def _(mo):
 
     1. **Read the week's brief, then open its notebook.** You'll see a read-only preview with the results already shown.
     2. **Run it** with your own choices: open the **Preview** menu at the top left, choose **Server**, click **Run on server**, then click the yellow **▶** button at the bottom right to run the cells. Nothing you change is saved.
-    3. **Keep your work**: click **Fork** (on the preview) or **Save a copy** (while it runs). The copy goes into your
+    3. **Ask the AI built into molab** (free, no API key): click the robot icon in the left sidebar to open the **AI** panel. If it says *No AI provider configured*, click **Edit AI settings** and set **Chat Model** to any of the **Weights & Biases** models. Type `@` and a table name, such as `@hospitals`, so it can see the table's columns, and click **Add to Notebook** on code you want to keep. Its answers come from open-source models run by Weights & Biases, so the data rule applies here too. Any other AI chat also works: copy and paste instead.
+    4. **Keep your work**: click **Fork** (on the preview) or **Save a copy** (while it runs). The copy goes into your
        own molab workspace, and that's the version you submit or share. You need a free molab account.
-    4. **Share**: in your copy, click **Share**, then **Copy App URL** (code hidden) or **Copy Notebook URL**. Anyone
+    5. **Share**: in your copy, click **Share**, then **Copy App URL** (code hidden) or **Copy Notebook URL**. Anyone
        with the link can open it, so test it in a private browser window before you submit.
     """)
     return
@@ -167,7 +168,7 @@ def _(MOLAB, mo):
     ## Before week 1
 
     - [ ] Make a free molab account at [molab.marimo.io](https://molab.marimo.io).
-    - [ ] Have an AI assistant ready: ChatGPT's free tier, Muse, Claude, or another you like.
+    - [ ] Have an AI assistant ready: molab's built-in AI (free, step 3 above), or ChatGPT's free tier, Muse, Claude, or another you like.
     - [ ] Read the [syllabus]({MOLAB}syllabus.py) and the [course guide]({MOLAB}course_guide.py): the weekly rhythm, grading, and the data rule.
     - [ ] Open the [week 1 notebook]({MOLAB}week01_first_chart.py) and run it on a server (**Preview** menu, top left → **Server**).
 
@@ -188,7 +189,7 @@ def _(MOLAB, mo):
     mo.md(f"""
     ## Optional: coding agents and working locally
 
-    Everything in the course runs in molab with any AI chat, and most students never need anything else. If
+    Everything in the course runs in molab with its built-in AI or any AI chat, and most students never need anything else. If
     you're curious to try a coding agent such as Claude Code, molab can connect one running on your computer to
     your notebook (**☰ menu → Connect your agent**). You can also run the notebooks on your own computer.
     [Coding agents and working locally]({MOLAB}working_locally.py) covers both, for Mac and Windows, plus the data rule
