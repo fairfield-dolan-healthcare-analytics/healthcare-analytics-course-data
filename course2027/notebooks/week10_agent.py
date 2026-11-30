@@ -64,7 +64,8 @@ def _(mo):
     3. You paste the reply into the query box below. The notebook runs it (read-only) and shows the
        answer with its source and period.
 
-    An optional section at the end connects a chat directly, if you have an API key. You don't need it.
+    An optional section at the end gives the agent a **tool** so it can run queries and read the results itself, the
+    way agents work in practice. It needs an API key or a local model; you don't need it.
     """)
     return
 
@@ -337,15 +338,29 @@ def _(column_info, data_card, layer, layer_name, provenance_table, upload):
                            for r in _prov.itertuples()) if not upload.value
                  else "- See the data card above; this layer was built by the student.")
     _sample = layer.head(3).to_csv(index=False)
-    agent_brief = f"""You are a data agent for a single table called `layer` ({layer_name}, {len(layer):,} rows).
-You answer questions ONLY by writing one DuckDB SQL query over `layer`. You never see the data yourself;
-the user runs your query and reads the result.
+    # Two versions of the same brief: the free path (the AI writes one query, the student runs it)
+    # and the tool path (the AI runs queries itself through a read-only tool and reads the results).
+    _modes = {
+        "paste": ("You answer questions ONLY by writing one DuckDB SQL query over `layer`. You never see the data yourself;\n"
+                  "the user runs your query and reads the result.",
+                  "2. Reply with exactly one read-only query (SELECT or WITH ... SELECT) in a ```sql code block.\n"
+                  "3. After the query, one sentence naming the source and reporting period of every column you used\n"
+                  "   (from the column list below)."),
+        "tool": ("You answer questions ONLY by running DuckDB SQL over `layer` with your run_query tool, which\n"
+                 "returns the result. Read the result before you answer.",
+                 "2. Use run_query (read-only: SELECT or WITH ... SELECT). If a result looks wrong, e.g. no rows or a\n"
+                 "   number that can't be right, fix the query and run it again. Use at most 4 queries.\n"
+                 "3. Answer in plain words using only numbers from the results. Show the final query in a ```sql block\n"
+                 "   and name the source and reporting period of every column you used (from the column list below)."),
+    }
+    _briefs = {}
+    for _mode, (_intro, _rules23) in _modes.items():
+        _briefs[_mode] = f"""You are a data agent for a single table called `layer` ({layer_name}, {len(layer):,} rows).
+{_intro}
 
 RULES
 1. Answer only from `layer`. Do not use outside knowledge, other tables, or files.
-2. Reply with exactly one read-only query (SELECT or WITH ... SELECT) in a ```sql code block.
-3. After the query, one sentence naming the source and reporting period of every column you used
-   (from the column list below).
+{_rules23}
 4. If the question cannot be answered from these columns, do NOT write a query. Reply exactly:
    "I can't answer that from this data." and say which information is missing.
 5. Missing values (NULL, blank, 'Not Available', 'Too Few to Report') are missing, never zero.
@@ -367,13 +382,19 @@ FIRST 3 ROWS (CSV)
 {_sample}
 Data rule: this is public, aggregate data. No patient-level data exists in this table.
 """
-    return (agent_brief,)
+    agent_brief, tool_agent_brief = _briefs["paste"], _briefs["tool"]
+    return agent_brief, tool_agent_brief
 
 
 @app.cell(hide_code=True)
 def _(agent_brief, column_info, mo):
     mo.vstack([
-        mo.md("## 2. The agent brief\n\nThe columns the agent will be told about:"),
+        mo.md("## 2. The agent brief\n\n"
+              "Writing this brief is what practitioners now call **context engineering**: deciding exactly what "
+              "an AI knows before it starts (the data card, what each column means, where it came from, the rules) "
+              "and leaving out what it doesn't need. Most agent mistakes trace back to the context, not the model. "
+              "That's why your data card and provenance records from earlier weeks are in it.\n\n"
+              "The columns the agent will be told about:"),
         mo.ui.table(column_info, page_size=8, selection=None),
         mo.md("Copy the whole brief below (or download it), paste it into any AI chat, then ask your "
               "question underneath it. Read the brief first: anything wrong in it, the agent will repeat."),
@@ -496,49 +517,128 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
-    provider = mo.ui.dropdown(["anthropic", "openai", "google", "groq"], value="anthropic", label="Provider")
+    provider = mo.ui.dropdown(["anthropic", "openai", "google", "groq", "local (Ollama or any OpenAI-compatible server)"],
+                              value="anthropic", label="Provider")
     model_name = mo.ui.text(label="Model name (copy it from your provider's current model list)", full_width=True)
     api_key = mo.ui.text(kind="password", label="API key (never type it into a cell or a shared file)", full_width=True)
-    mo.accordion({"Optional: connect a chat directly (needs an API key; skip this if you don't have one)": mo.vstack([
+    base_url = mo.ui.text(label="Local only: server address, e.g. http://localhost:11434/v1 for Ollama",
+                          full_width=True)
+    mo.accordion({"Optional: give the agent a tool and let it work (needs an API key or a local model)": mo.vstack([
         mo.md("""
-        marimo has a chat element (`mo.ui.chat`) with built-in connectors for several AI providers
-        (documented at https://docs.marimo.io/api/inputs/chat/). Here the chat gets the agent brief as its
-        instructions; when its reply contains a ```sql block, the notebook runs that query with the same
-        read-only checks as above and appends the result, so the numbers come from your layer, not the AI.
+        In the free path, **you** are the loop: the AI writes a query, you run it, you read the result.
+        Here the AI gets one **tool**, `run_query`, and runs the loop itself: it writes a query, the notebook
+        runs it with the same read-only checks as above, the AI reads the result, fixes its query if the result
+        looks wrong, and then answers. This is what "agent" means in 2026: a model, a set of tools, and a loop.
+        Every query it runs is listed below the chat, so you can still check its work.
 
-        Using an API key may cost money on your provider account, and the key is a credential: it stays
-        in this box, never in the notebook file. The provider's Python package must be installed
-        (marimo offers to install it the first time).
+        The tool is the only thing the agent can touch. It can't change your layer, read files or go online,
+        because `run_query` won't let it. Deciding what tools an agent gets is a design decision, and you made it
+        when you wrote the brief.
+
+        Using an API key may cost money on your provider account, and the key is a credential: it stays in this
+        box, never in the notebook file. **Local** runs a model on your own computer (or the instructor's) through
+        Ollama or another OpenAI-compatible server, with no key and nothing sent to a cloud provider; small local
+        models follow the rules less reliably, which is worth seeing for yourself. The first time, marimo offers
+        to install the `pydantic-ai-slim` package the agent uses.
         """),
-        provider, model_name, api_key,
-        mo.md("If you use **Claude Code**, you can also give it the layer through an MCP connector instead of "
-              "pasting the brief (optional; nothing in this notebook depends on it)."),
+        provider, model_name, api_key, base_url,
+        mo.md("If you use **Claude Code** or another coding agent, you can give it the layer through an "
+              "**MCP server** (a standard way to plug a data source or tool into any agent) instead of this chat. "
+              "Optional; nothing in this notebook depends on it."),
     ])})
-    return api_key, model_name, provider
+    return api_key, base_url, model_name, provider
 
 
 @app.cell(hide_code=True)
-def _(agent_brief, api_key, extract_sql, mo, model_name, provider, safe_query):
-    if api_key.value and model_name.value:
-        _llm = getattr(mo.ai.llm, provider.value)(model_name.value, system_message=agent_brief,
-                                                   api_key=api_key.value)
+def _(mo):
+    get_query_log, set_query_log = mo.state([])
+    return get_query_log, set_query_log
 
-        def agent(messages, config):
-            out = _llm(messages, config)
-            text = out if isinstance(out, str) else "".join(str(chunk) for chunk in out)
-            df, msg = safe_query(extract_sql(text)) if "```" in text else (None, "")
-            if df is not None:
-                text += ("\n\n**Result, run by the notebook on your layer** "
-                         f"({len(df):,} rows, first 20):\n```text\n{df.head(20).to_string(index=False)}\n```")
-            elif msg:
-                text += f"\n\n_{msg}_"
-            return text
 
-        _chat = mo.ui.chat(agent, config={"max_tokens": 1500},
-                           prompts=["How many hospitals have a numeric score, and how many don't?"])
+@app.cell(hide_code=True)
+def _(
+    api_key,
+    base_url,
+    mo,
+    model_name,
+    provider,
+    safe_query,
+    set_query_log,
+    tool_agent_brief,
+):
+    def _make_model():
+        p, name, key = provider.value, model_name.value.strip(), api_key.value.strip()
+        if p.startswith("local"):
+            from pydantic_ai.models.openai import OpenAIChatModel
+            from pydantic_ai.providers.openai import OpenAIProvider
+            return OpenAIChatModel(name, provider=OpenAIProvider(base_url=base_url.value.strip(),
+                                                                 api_key=key or "local"))
+        if p == "anthropic":
+            from pydantic_ai.models.anthropic import AnthropicModel
+            from pydantic_ai.providers.anthropic import AnthropicProvider
+            return AnthropicModel(name, provider=AnthropicProvider(api_key=key))
+        if p == "openai":
+            from pydantic_ai.models.openai import OpenAIChatModel
+            from pydantic_ai.providers.openai import OpenAIProvider
+            return OpenAIChatModel(name, provider=OpenAIProvider(api_key=key))
+        if p == "google":
+            from pydantic_ai.models.google import GoogleModel
+            from pydantic_ai.providers.google import GoogleProvider
+            return GoogleModel(name, provider=GoogleProvider(api_key=key))
+        from pydantic_ai.models.groq import GroqModel
+        from pydantic_ai.providers.groq import GroqProvider
+        return GroqModel(name, provider=GroqProvider(api_key=key))
+
+    _local = provider.value.startswith("local")
+    _ready = model_name.value.strip() and (base_url.value.strip() if _local else api_key.value.strip())
+    if _ready:
+        from pydantic_ai import Agent
+
+        _calls = {"n": 0}
+
+        def run_query(sql: str) -> str:
+            """Run one read-only DuckDB query (SELECT or WITH ... SELECT) over the table `layer`.
+            Returns the number of rows and the first 30 rows as CSV, or the reason the query was refused."""
+            _calls["n"] += 1
+            if _calls["n"] > 4:
+                return "Query limit reached (4 per question). Answer with the results you have, or say you can't."
+            df, msg = safe_query(sql)
+            set_query_log(lambda log: log + [{"query": sql.strip(), "result": msg if df is None else f"{len(df):,} rows"}])
+            if df is None:
+                return msg
+            return f"{len(df):,} rows. First {min(len(df), 30)} as CSV:\n{df.head(30).to_csv(index=False)}"
+
+        _agent = Agent(_make_model(), instructions=tool_agent_brief, tools=[run_query])
+        _model = mo.ai.llm.pydantic_ai(_agent)
+
+        def _chat_fn(messages, config):
+            _calls["n"] = 0  # each new question gets 4 queries
+            return _model(messages, config)
+
+        _chat = mo.ui.chat(_chat_fn, config={"max_tokens": 1500},
+                           prompts=["How many hospitals have a numeric score, and how many don't?",
+                                    "Which state has the highest average score? Leave out states with fewer than 10 scored hospitals.",
+                                    "What does the average hospital in Connecticut charge for a knee replacement?"])
     else:
-        _chat = mo.md("_The direct chat appears here once a provider, model name and API key are filled in above._")
+        _chat = mo.md("_The agent chat appears here once a provider, model name and API key "
+                      "(or, for local, a server address) are filled in above._")
     _chat
+    return
+
+
+@app.cell(hide_code=True)
+def _(get_query_log, mo, pd, sources_used):
+    _log = get_query_log()
+    if _log:
+        _rows = [dict(r, columns_used=", ".join(sources_used(r["query"])["column"])) for r in _log]
+        _out = mo.vstack([
+            mo.md(f"**Every query the agent ran** ({len(_log)} so far). Read them: the agent's answer is only as "
+                  "good as these queries. The source and period of each column are in the brief above."),
+            mo.ui.table(pd.DataFrame(_rows), selection=None, page_size=5),
+        ])
+    else:
+        _out = mo.md("")
+    _out
     return
 
 
