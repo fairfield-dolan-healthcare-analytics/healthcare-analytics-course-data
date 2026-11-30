@@ -49,6 +49,8 @@ def _(mo):
     ## Why this week matters
 
     A public health manager types "Which counties near Bridgeport have the highest smoking rates?" and wants an answer now, not a notebook. An AI agent can answer from your layer, but only if it uses your table rather than its memory, and says where the answer came from. In Connecticut, the agent also has to cope with PLACES reporting planning regions (such as "Greater Bridgeport") rather than counties. An agent that answers confidently without a source is worse than no agent.
+
+    **What AI work calls this: a model, tools and a loop.** The model decides what to do. The tools are the only things it can touch (here, one read-only query). The loop lets it look at a result and try again. In the free path, *you* are the loop; the optional section of the notebook hands the loop to the AI and logs every query it runs. In practice, tools often come from **MCP servers**, and reusable instructions packaged for an agent are called **skills**. Models can run in the cloud or on your own machine: local keeps the data with you, but small models follow rules less reliably. The instructor will show both.
     """)
     return
 

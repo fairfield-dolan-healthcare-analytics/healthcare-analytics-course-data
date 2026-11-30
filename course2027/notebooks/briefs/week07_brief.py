@@ -49,6 +49,8 @@ def _(mo):
     ## Why this week matters
 
     The CMS HRRP file prints "Too Few to Report" instead of a count when a hospital has very few readmissions. That is a deliberate choice by the publisher. Small-cell rules like this exist because tiny counts in a narrow group can point toward real people, and because a rate built on a handful of cases isn't reliable. If your app back-calculates a withheld count from other columns, or shows a count that CMS chose not to show, you've undone a protection the publisher put in place. Compliance is checking, deliberately, that you haven't.
+
+    **What AI work calls this: what can the agent reach?** A chat assistant sees only what you paste into it. A coding agent on your laptop, or an agent connected to tools through **MCP** (a standard way to plug files, databases and apps into an AI), can read whatever those connections reach: a downloads folder, a mailbox, a shared drive. In a healthcare job the compliance question is no longer only "what did I paste?" but also "what did I connect?" Connect an agent only to what the task needs.
     """)
     return
 

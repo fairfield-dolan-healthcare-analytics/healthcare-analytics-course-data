@@ -49,6 +49,8 @@ def _(mo):
     ## Why this week matters
 
     A hospital file lists counties by *name*, while CDC county data uses five-digit *FIPS codes*. To ask "do hospitals in high-diabetes counties do worse?", you have to connect the two, and every connection loses something. The course crosswalk matches 5,338 of 5,419 hospitals to a county. Sixty-five are in territories such as Puerto Rico and Guam that aren't in the CDC county files, and 16 need a check by hand because of typos in the CMS file ("JEFFRSON DAVIS", "YELLOW MEDCINE"). If you don't count rows at each step, you never see that loss.
+
+    **What AI work calls this: context.** An AI tool knows only what you give it. When you paste column names into a prompt, or keep a project-instructions file (such as `CLAUDE.md` or `AGENTS.md`) that a coding agent reads before every task, you are choosing its *context*. Join keys, row counts and known gaps belong in that context. An agent that hasn't been told that 16 counties need a hand check will match them anyway, confidently and wrongly.
     """)
     return
 

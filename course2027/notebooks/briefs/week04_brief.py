@@ -49,6 +49,8 @@ def _(mo):
     ## Why this week matters
 
     Suppose your layer says a Connecticut county has an adult diabetes estimate of some value. Which file did that come from, which row, which column, and was it the crude or the age-adjusted estimate? PLACES publishes both for every county. If you can't trace a number to one cell in a source file, you can't defend it, and you can't spot when an AI step changed it.
+
+    **What AI work calls this: checking the plan, not just the number.** In a recent benchmark of AI data agents, most failures came from a wrong plan or a wrong way of carrying it out, not from picking the wrong data. The agents also tended to stick with their first plan after the data contradicted it. Before an AI computes anything for you, ask it to say which file, row, column and estimate it will use, and check that first.
     """)
     return
 
