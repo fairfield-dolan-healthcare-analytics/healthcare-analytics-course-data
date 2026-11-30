@@ -84,7 +84,7 @@ def _(mo):
     ## How to use these notebooks
 
     1. **Read the week's brief, then open its notebook.** You'll see a read-only preview with the results already shown.
-    2. **Run it** with your own choices: click **Run it now**, then **Run on server**. Nothing you change is saved.
+    2. **Run it** with your own choices: open the **Preview** menu at the top left, choose **Server**, click **Run on server**, then click the yellow **▶** button at the bottom right to run the cells. Nothing you change is saved.
     3. **Keep your work**: click **Fork** (on the preview) or **Save a copy** (while it runs). The copy goes into your
        own molab workspace, and that's the version you submit or share. You need a free molab account.
     4. **Share**: in your copy, click **Share**, then **Copy App URL** (code hidden) or **Copy Notebook URL**. Anyone
@@ -169,7 +169,7 @@ def _(MOLAB, mo):
     - [ ] Make a free molab account at [molab.marimo.io](https://molab.marimo.io).
     - [ ] Have an AI assistant ready: ChatGPT's free tier, Muse, Claude, or another you like.
     - [ ] Read the [syllabus]({MOLAB}syllabus.py) and the [course guide]({MOLAB}course_guide.py): the weekly rhythm, grading, and the data rule.
-    - [ ] Open the [week 1 notebook]({MOLAB}week01_first_chart.py) and click **Run it now**.
+    - [ ] Open the [week 1 notebook]({MOLAB}week01_first_chart.py) and run it on a server (**Preview** menu, top left → **Server**).
 
     In weeks 4 to 7, 9 and 10 you'll also run one 15-minute **mini-seminar** on a topic you propose
     ([mini-seminar guide]({MOLAB}templates/mini_seminar.py)). Readings are optional except week 9's: see [the readings page]({MOLAB}readings.py).

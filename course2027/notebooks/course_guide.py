@@ -169,7 +169,7 @@ def _(mo):
     Every notebook link in this course opens the notebook in molab.
 
     1. **Open** the link. You see a read-only preview with the results already shown, so you can read ahead without running anything.
-    2. **Run it** with your own choices: click **Run it now**, then **Run on server**. This runs on a temporary server and saves nothing. The banner at the top says so.
+    2. **Run it** with your own choices: open the **Preview** menu at the top left, choose **Server**, click **Run on server**, then click the yellow **▶** button at the bottom right to run the cells. This runs on a temporary server and saves nothing. The banner at the top says so.
     3. **Keep your work**: click **Fork** (on the preview) or **Save a copy** (while it runs). The copy goes into your own molab workspace, and that's the version you submit or share. You need a free molab account for this.
     4. **Share**: in your copy, click **Share**, then **Copy Notebook URL** (classmates see your notebook and can run it) or **Copy App URL** (the same notebook as an app, with the code hidden). Anyone who has the link can open it, but it isn't listed anywhere. Always test a link in a private browser window before you submit it.
 
