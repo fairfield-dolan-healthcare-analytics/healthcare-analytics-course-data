@@ -138,7 +138,11 @@ def _(mo):
 
     /// details | Reading
 
-    Optional, about 10 minutes: Stephen Few, *Dashboard Confusion* (2004). See [the readings page](https://molab.marimo.io/github/fairfield-dolan-healthcare-analytics/healthcare-analytics-course-data/blob/main/course2027/notebooks/readings.py).
+    Optional, about 10 minutes: Stephen Few, *Dashboard Confusion* (2004).
+
+    Also optional, about 15 minutes: Hugging Face's short guide to **dataset cards**, then one real card for a hospital readmission dataset. Check it against the four boxes of your own data card and see what's missing.
+
+    Both are on [the readings page](https://molab.marimo.io/github/fairfield-dolan-healthcare-analytics/healthcare-analytics-course-data/blob/main/course2027/notebooks/readings.py).
 
     ///
     """)

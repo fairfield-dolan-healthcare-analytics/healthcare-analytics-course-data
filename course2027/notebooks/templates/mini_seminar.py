@@ -113,6 +113,7 @@ def _(mo):
     - An algorithm that under-served patients it was meant to help (Obermeyer et al., 2019) (week 9)
     - A widely used sepsis prediction model, tested outside the hospitals that built it (week 9)
     - What Pope Leo XIV's 2026 encyclical on AI, *Magnifica Humanitas*, asks of people who build and use these systems, tested against your own project (week 9)
+    - Open-weight AI models (ones anyone can download from a hub like Hugging Face and run on their own computer) vs. closed models behind a company's service: which one can a health organization actually hold to account? Who can inspect it, where does the data go, and who answers when it's wrong? (week 9)
     - Where AI chat tools fail on health questions, and how anyone would know (week 10)
     """)
     return
