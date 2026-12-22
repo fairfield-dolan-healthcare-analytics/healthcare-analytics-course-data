@@ -72,6 +72,19 @@
     },
     {
       "id": "PKri",
+      "code_hash": "53e032122445b7b45e31b6ccebaccbc1",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"this-course-and-fairfields-jesuit-mission\">This course and Fairfield's Jesuit mission</h2>\n<span class=\"paragraph\">Fairfield is a Jesuit, Catholic university. Its <a href=\"https://www.fairfield.edu/about/mission-values-and-history/index.html\" rel=\"noopener noreferrer\" target=\"_blank\">mission statement</a> \"celebrates the God-given dignity of every human person\", and as a Jesuit school it values <a href=\"https://www.fairfield.edu/about/jesuit-and-catholic-identity/\" rel=\"noopener noreferrer\" target=\"_blank\"><em>cura personalis</em></a>, \"often translated as 'care of the whole person.'\" The university welcomes \"individuals of all beliefs and traditions\", and so does this course. You don't need to share the faith behind these ideas to work with them, and you are free to argue with them.</span>\n<span class=\"paragraph\">In a healthcare analytics course, the mission comes down to four habits:</span>\n<ul>\n<li><strong>Remember who the numbers are about.</strong> A readmission rate counts patients who were back in a hospital within 30 days. A county diabetes estimate describes people's neighbors. We work only with aggregate data, but every row stands for people, and some people are missing from it.</li>\n<li><strong>A person answers for every number.</strong> The course standard, that you direct the AI and defend every number, keeps responsibility with a human being and not with a tool.</li>\n<li><strong>Ask who benefits.</strong> For any use of your data, ask who it helps, who it could harm, and whether the people with the least can be seen in it at all.</li>\n<li><strong>Care for the whole person includes you.</strong> The weekly work is sized so you can do it well alongside a job and a life. If something outside class is getting in the way, tell the instructor early.</li>\n</ul>\n<span class=\"paragraph\">In May 2026, Pope Leo XIV published the encyclical <a href=\"https://www.vatican.va/content/leo-xiv/en/encyclicals/documents/20260515-magnifica-humanitas.html\" rel=\"noopener noreferrer\" target=\"_blank\"><em>Magnifica Humanitas</em></a>, on safeguarding the human person in the time of artificial intelligence. It does not reject technology: \"Technology should not be considered, in itself, as a force antagonistic to humanity\" (no. 4). It asks who answers for what AI systems do, and calls accountability \"the possibility of identifying who must 'account' for decisions, justify them, monitor them, and, when necessary, challenge them and remedy any harm caused\" (no. 105). And it says that educating people about AI \"involves teaching them to decide when and for what purpose it ought not to be used\" (no. 140). That sentence describes much of what you will practice here. The encyclical's section on AI is an optional reading for week 9, and we take up one of its questions in that night's discussion.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Xref",
       "code_hash": "84ee5b5687e0947380bae2e21e5ed0e3",
       "outputs": [
         {
@@ -84,7 +97,7 @@
       "console": []
     },
     {
-      "id": "Xref",
+      "id": "SFPL",
       "code_hash": "33acf095e6135d5004d516b331baf836",
       "outputs": [
         {
@@ -97,7 +110,7 @@
       "console": []
     },
     {
-      "id": "SFPL",
+      "id": "BYtC",
       "code_hash": "bdd9e97a188456a6963954b25620bbb7",
       "outputs": [
         {
@@ -110,7 +123,7 @@
       "console": []
     },
     {
-      "id": "BYtC",
+      "id": "RGSE",
       "code_hash": "9f138c64532a608194f7fc5cd22f5115",
       "outputs": [
         {
@@ -123,7 +136,7 @@
       "console": []
     },
     {
-      "id": "RGSE",
+      "id": "Kclp",
       "code_hash": "b10e5921d70570c0cd7a35c7608dda49",
       "outputs": [
         {
@@ -136,7 +149,7 @@
       "console": []
     },
     {
-      "id": "Kclp",
+      "id": "emfo",
       "code_hash": "812ed5cb76173e3c52e7ffc311ec85e8",
       "outputs": [
         {
@@ -149,7 +162,7 @@
       "console": []
     },
     {
-      "id": "emfo",
+      "id": "Hstk",
       "code_hash": "6e81b3cb693baf2a34701e49159cf57f",
       "outputs": [
         {
@@ -162,7 +175,7 @@
       "console": []
     },
     {
-      "id": "Hstk",
+      "id": "nWHF",
       "code_hash": "cf432b828385c653e2be74325f9fe3f2",
       "outputs": [
         {

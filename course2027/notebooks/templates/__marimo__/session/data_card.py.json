@@ -33,7 +33,7 @@
     },
     {
       "id": "vblA",
-      "code_hash": "49118ea5cacd803c7fcb5beffe3f75e7",
+      "code_hash": "aeca96687027d1db7c8174f0a6a863bb",
       "outputs": [
         {
           "type": "data",
@@ -124,12 +124,12 @@
     },
     {
       "id": "RGSE",
-      "code_hash": "0ef59ca28647ced80833989b8fddbe27",
+      "code_hash": "63db5cd3a2e00269f85719e58d79ada2",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"5-intended-use\">5. Intended use</h2>\n<ul>\n<li>Who should use this, for what decision:</li>\n</ul></span>"
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"5-intended-use\">5. Intended use</h2>\n<ul>\n<li>Who should use this, for what decision:</li>\n<li>Who the numbers describe (which patients or residents), and who could be helped or harmed by that decision:</li>\n</ul></span>"
           }
         }
       ],
@@ -163,7 +163,7 @@
     },
     {
       "id": "Hstk",
-      "code_hash": "e6ea6219905f5e30181ca0380c5d6fa8",
+      "code_hash": "1a38bfe56afbec1ec1f3d067c05b9814",
       "outputs": [
         {
           "type": "data",

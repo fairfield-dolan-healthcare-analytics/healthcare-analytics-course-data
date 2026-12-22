@@ -33,7 +33,7 @@
     },
     {
       "id": "vblA",
-      "code_hash": "13b35545b52ebb53ba12e8bfb1348fe8",
+      "code_hash": "db03d5252e7ba0c6738c5da33443afe0",
       "outputs": [
         {
           "type": "data",
@@ -46,7 +46,7 @@
     },
     {
       "id": "bkHC",
-      "code_hash": "d4b32c53951a7995acaf949af6dd1251",
+      "code_hash": "ac3d4cdeba37295f1e60f08a3656b022",
       "outputs": [
         {
           "type": "data",
@@ -72,7 +72,7 @@
     },
     {
       "id": "PKri",
-      "code_hash": "2386466fa482fd9957e1fbfdd9b553b9",
+      "code_hash": "b5bdc3bbaa31e811778a43d6b9584890",
       "outputs": [
         {
           "type": "data",
@@ -85,12 +85,12 @@
     },
     {
       "id": "Xref",
-      "code_hash": "9c49f42dd2f7ce44fea3c001ada30a85",
+      "code_hash": "c9974f3985d958c2ee3886947d3aa1ea",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><details>\n<summary>Step by step</summary>\n<ol>\n<li>Do the reading (about 25 minutes).</li>\n<li>Write short answers to the five prompts before class.</li>\n<li>\n<span class=\"paragraph\">After the discussion, write your half page. You may use your AI tool to challenge your draft:</span>\n<blockquote>\n<span class=\"paragraph\">Here is my short position on what should never be automated in my healthcare data project: [paste]. Argue the opposite side as strongly as you can. Don't rewrite my page.</span>\n</blockquote>\n</li>\n<li>Revise it. AI can help with the drafting, but the positions and the reasons must be yours. You'll defend them in discussion.</li>\n</ol>\n</details></span>"
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><details>\n<summary>Step by step</summary>\n<ol>\n<li>Do the reading (about 25 minutes).</li>\n<li>Write short answers to the six prompts before class.</li>\n<li>\n<span class=\"paragraph\">After the discussion, write your half page. You may use your AI tool to challenge your draft:</span>\n<blockquote>\n<span class=\"paragraph\">Here is my short position on what should never be automated in my healthcare data project: [paste]. Argue the opposite side as strongly as you can. Don't rewrite my page.</span>\n</blockquote>\n</li>\n<li>Revise it. AI can help with the drafting, but the positions and the reasons must be yours. You'll defend them in discussion.</li>\n</ol>\n</details></span>"
           }
         }
       ],
@@ -124,12 +124,12 @@
     },
     {
       "id": "RGSE",
-      "code_hash": "ac5f537f790eaf9416df766b2db763b7",
+      "code_hash": "6ae087c0edfcf304828c0e6a39aef8f8",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"more-optional\">More (optional)</h2>\n<details>\n<summary>The idea</summary>\n<span class=\"paragraph\"><strong>Automation bias</strong> is the tendency to over-rely on automated advice: accepting it when it's wrong, or not looking for what it missed. This week's reading, a systematic review of decision-support studies with a focus on healthcare, found it is a recognized effect, and that training and <strong>emphasizing user accountability</strong> are among the things that reduce it. In this course, accountability has a concrete form: the human sign-off on every deliverable. This week you decide what it should mean for your project.</span>\n</details>\n<details>\n<summary>In class (seminar, no build)</summary>\n<ul>\n<li>Four mini-seminars: four classmates each bring a view on the human role in healthcare data (15 minutes each, including the discussion they lead). Read their handouts before class.</li>\n<li>Then two rounds of discussion on the prompts below: prompts 1 and 2 in breakouts, prompts 3\u20135 as a whole class. Come with a short written answer to each prompt.</li>\n</ul>\n<span class=\"paragraph\"><strong>Discussion prompts</strong></span>\n<ol>\n<li><strong>The hand-off.</strong> Look at your own project's steps: choose sources, join, handle suppression, chart, explain. For each, could an AI do it unsupervised tomorrow? Which ones would you never hand over, and why? Is your reason about accuracy, accountability, or values?</li>\n<li><strong>The rubber stamp.</strong> Your weekly sign-off has a line for \"what I'm trusting the AI on\". When does a sign-off turn into a rubber stamp? What would make yours a real check rather than a formality?</li>\n<li><strong>Who signs.</strong> In a real hospital or health department, who should sign off on a number before it reaches a decision-maker: the analyst, a clinician, a privacy officer, a manager? What does each one know that the others don't?</li>\n<li><strong>Speed vs. checking.</strong> The reading names time pressure and workload as conditions that make over-reliance more likely. Where in a real analytics job would that pressure show up, and what would you protect from it?</li>\n<li><strong>The PHI line.</strong> Your course data is public and aggregate. If your project moved to real patient data at work, which steps would change hands, and who would have to approve them?</li>\n</ol>\n</details>\n<details>\n<summary>Going further</summary>\n<ul>\n<li>Read Gu et al. (2024) on how analysts verify AI-assisted analyses (see <a href=\"https://molab.marimo.io/github/fairfield-dolan-healthcare-analytics/healthcare-analytics-course-data/blob/main/course2027/notebooks/readings.py\" rel=\"noopener noreferrer\" target=\"_blank\">the readings page</a>) and compare their participants' checks with the ones you've used so far.</li>\n</ul>\n</details>\n<details>\n<summary>Reading</summary>\n<span class=\"paragraph\">About 25 minutes: Goddard, Roudsari &amp; Wyatt, <em>Automation bias: a systematic review of frequency, effect mediators, and mitigators</em> (JAMIA, 2012). Read the Background and the Discussion, and skim the methods. See <a href=\"https://molab.marimo.io/github/fairfield-dolan-healthcare-analytics/healthcare-analytics-course-data/blob/main/course2027/notebooks/readings.py\" rel=\"noopener noreferrer\" target=\"_blank\">the readings page</a>.</span>\n</details></span>"
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"more-optional\">More (optional)</h2>\n<details>\n<summary>The idea</summary>\n<span class=\"paragraph\"><strong>Automation bias</strong> is the tendency to over-rely on automated advice: accepting it when it's wrong, or not looking for what it missed. This week's reading, a systematic review of decision-support studies with a focus on healthcare, found it is a recognized effect, and that training and <strong>emphasizing user accountability</strong> are among the things that reduce it. In this course, accountability has a concrete form: the human sign-off on every deliverable. This week you decide what it should mean for your project.</span>\n<span class=\"paragraph\">Fairfield's Jesuit tradition puts the same point in terms of persons. In his 2026 encyclical on AI, <em>Magnifica Humanitas</em>, Pope Leo XIV writes that AI systems \"do not judge good and evil, grasp the ultimate meaning of situations, or bear responsibility for consequences\" (no. 99), and he describes accountability as \"the possibility of identifying who must 'account' for decisions, justify them, monitor them, and, when necessary, challenge them and remedy any harm caused\" (no. 105). You don't have to share the faith behind the document to test your sign-off against that definition.</span>\n</details>\n<details>\n<summary>In class (seminar, no build)</summary>\n<ul>\n<li>Four mini-seminars: four classmates each bring a view on the human role in healthcare data (15 minutes each, including the discussion they lead). Read their handouts before class.</li>\n<li>Then two rounds of discussion on the prompts below: prompts 1 and 2 in breakouts, prompts 3\u20136 as a whole class. Come with a short written answer to each prompt.</li>\n</ul>\n<span class=\"paragraph\"><strong>Discussion prompts</strong></span>\n<ol>\n<li><strong>The hand-off.</strong> Look at your own project's steps: choose sources, join, handle suppression, chart, explain. For each, could an AI do it unsupervised tomorrow? Which ones would you never hand over, and why? Is your reason about accuracy, accountability, or values?</li>\n<li><strong>The rubber stamp.</strong> Your weekly sign-off has a line for \"what I'm trusting the AI on\". When does a sign-off turn into a rubber stamp? What would make yours a real check rather than a formality?</li>\n<li><strong>Who signs.</strong> In a real hospital or health department, who should sign off on a number before it reaches a decision-maker: the analyst, a clinician, a privacy officer, a manager? What does each one know that the others don't?</li>\n<li><strong>Speed vs. checking.</strong> The reading names time pressure and workload as conditions that make over-reliance more likely. Where in a real analytics job would that pressure show up, and what would you protect from it?</li>\n<li><strong>The PHI line.</strong> Your course data is public and aggregate. If your project moved to real patient data at work, which steps would change hands, and who would have to approve them?</li>\n<li><strong>The people behind the number.</strong> Pick one number in your app. Who are the people it counts, and who is missing from it? If the number is wrong, or right but used badly, who is harmed, and who could they go to? <em>Magnifica Humanitas</em> says accountability means someone can be identified to justify a decision, be challenged on it, and \"remedy any harm caused\" (no. 105). Does your sign-off reach that far?</li>\n</ol>\n</details>\n<details>\n<summary>Going further</summary>\n<ul>\n<li>Read Gu et al. (2024) on how analysts verify AI-assisted analyses (see <a href=\"https://molab.marimo.io/github/fairfield-dolan-healthcare-analytics/healthcare-analytics-course-data/blob/main/course2027/notebooks/readings.py\" rel=\"noopener noreferrer\" target=\"_blank\">the readings page</a>) and compare their participants' checks with the ones you've used so far.</li>\n<li>Read nos. 97\u2013111 of <em>Magnifica Humanitas</em>, the section headed \"Artificial intelligence\" (about 12 minutes; see <a href=\"https://molab.marimo.io/github/fairfield-dolan-healthcare-analytics/healthcare-analytics-course-data/blob/main/course2027/notebooks/readings.py\" rel=\"noopener noreferrer\" target=\"_blank\">the readings page</a>). Find one sentence you agree with and one you'd push back on, and bring both to the discussion.</li>\n</ul>\n</details>\n<details>\n<summary>Reading</summary>\n<span class=\"paragraph\">About 25 minutes: Goddard, Roudsari &amp; Wyatt, <em>Automation bias: a systematic review of frequency, effect mediators, and mitigators</em> (JAMIA, 2012). Read the Background and the Discussion, and skim the methods. See <a href=\"https://molab.marimo.io/github/fairfield-dolan-healthcare-analytics/healthcare-analytics-course-data/blob/main/course2027/notebooks/readings.py\" rel=\"noopener noreferrer\" target=\"_blank\">the readings page</a>.</span>\n</details></span>"
           }
         }
       ],

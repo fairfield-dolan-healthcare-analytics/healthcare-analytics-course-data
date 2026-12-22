@@ -85,6 +85,19 @@
     },
     {
       "id": "Xref",
+      "code_hash": "bb262ad81030402dfc6c17be1a91d8ee",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"the-people-behind-the-numbers\">The people behind the numbers</h2>\n<span class=\"paragraph\">Fairfield is a Jesuit university, and it values <em>cura personalis</em>, care of the whole person. In this course that means two things. The data is aggregate, but every row stands for patients and neighbors, so for any number ask who it describes, who is missing, and who could be helped or harmed by how it is used. And it applies to you: the work is sized to be done well, and being stuck is something to say out loud, not hide. The <a href=\"https://molab.marimo.io/github/fairfield-dolan-healthcare-analytics/healthcare-analytics-course-data/blob/main/course2027/notebooks/syllabus.py\" rel=\"noopener noreferrer\" target=\"_blank\">syllabus</a> says more, including how the course connects to Pope Leo XIV's 2026 encyclical on AI, <em>Magnifica Humanitas</em>.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "SFPL",
       "code_hash": "f1847ec7ca3c4a66aa0b38ae34ca536c",
       "outputs": [
         {
@@ -97,7 +110,7 @@
       "console": []
     },
     {
-      "id": "SFPL",
+      "id": "BYtC",
       "code_hash": "d17b442ffab0853cafb594771da1ba98",
       "outputs": [
         {
@@ -110,7 +123,7 @@
       "console": []
     },
     {
-      "id": "BYtC",
+      "id": "RGSE",
       "code_hash": "951c92806e8646a5bef03e0ae048fd5a",
       "outputs": [
         {
@@ -123,7 +136,7 @@
       "console": []
     },
     {
-      "id": "RGSE",
+      "id": "Kclp",
       "code_hash": "096bafe3351cf78bd21f1365520f253d",
       "outputs": [
         {
@@ -136,7 +149,7 @@
       "console": []
     },
     {
-      "id": "Kclp",
+      "id": "emfo",
       "code_hash": "52d9840fbf71ae3aeda3f9d5ae788bd7",
       "outputs": [
         {
@@ -149,7 +162,7 @@
       "console": []
     },
     {
-      "id": "emfo",
+      "id": "Hstk",
       "code_hash": "f9d71c5b72fd4d00c7fb3e4abbce3628",
       "outputs": [
         {
@@ -162,7 +175,7 @@
       "console": []
     },
     {
-      "id": "Hstk",
+      "id": "nWHF",
       "code_hash": "19b377912f3df017826eb433455074e2",
       "outputs": [
         {
@@ -175,7 +188,7 @@
       "console": []
     },
     {
-      "id": "nWHF",
+      "id": "iLit",
       "code_hash": "2d644ce72eccf944eda2eff3b7e1254c",
       "outputs": [
         {

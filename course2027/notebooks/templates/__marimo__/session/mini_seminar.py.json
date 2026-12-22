@@ -33,7 +33,7 @@
     },
     {
       "id": "vblA",
-      "code_hash": "f1bc5a6aac6e45e03a716d6244c2b28e",
+      "code_hash": "b187c543d460d699523dd4fbbbab4941",
       "outputs": [
         {
           "type": "data",
@@ -98,12 +98,12 @@
     },
     {
       "id": "SFPL",
-      "code_hash": "737b55d74ef8e62cb1c6e3ec57095b0a",
+      "code_hash": "3c9880643488f1cf87eba0276404dd43",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"step-1-propose-a-topic-due-before-the-week-3-class\">Step 1: Propose a topic (due before the week 3 class)</h2>\n<span class=\"paragraph\">Send the instructor this paragraph. It takes about 15 minutes. <strong>Presenting in week 4?</strong> Send yours before the week 2 class instead, so you have time to prepare. You'll hear back by the weekend, either approved or with a suggestion.</span>\n<ul>\n<li><strong>Week:</strong></li>\n<li><strong>Topic</strong> (one line):</li>\n<li><strong>My view</strong> (one sentence you'd defend, not a summary; for example, \"Hospital star ratings punish hospitals that serve poorer patients\", rather than \"An overview of star ratings\"):</li>\n<li><strong>One or two sources</strong> I'll read myself (a paper, a CMS or CDC methods page, a news investigation):</li>\n<li><strong>Why it matters for our projects</strong> (one sentence):</li>\n</ul>\n<span class=\"paragraph\">Good topics are ones a classmate's aggregator or app might run into. Some starting points (propose your own if you can):</span>\n<ul>\n<li>How CMS builds hospital star ratings, and why hospitals dispute them (week 4)</li>\n<li>Risk adjustment: does it make a comparison between hospitals fair? (week 5)</li>\n<li>Small numbers and suppression: what we lose when a cell is hidden (week 5)</li>\n<li>Model-based estimates like PLACES: what a county \"estimate\" is and isn't (week 6)</li>\n<li>The ecological fallacy in health data (week 6)</li>\n<li>Re-identification: how \"de-identified\" data has been traced back to people (week 7)</li>\n<li>HIPAA Safe Harbor vs. Expert Determination (week 7)</li>\n<li>An algorithm that under-served patients it was meant to help (Obermeyer et al., 2019) (week 9)</li>\n<li>A widely used sepsis prediction model, tested outside the hospitals that built it (week 9)</li>\n<li>Where AI chat tools fail on health questions, and how anyone would know (week 10)</li>\n</ul></span>"
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"step-1-propose-a-topic-due-before-the-week-3-class\">Step 1: Propose a topic (due before the week 3 class)</h2>\n<span class=\"paragraph\">Send the instructor this paragraph. It takes about 15 minutes. <strong>Presenting in week 4?</strong> Send yours before the week 2 class instead, so you have time to prepare. You'll hear back by the weekend, either approved or with a suggestion.</span>\n<ul>\n<li><strong>Week:</strong></li>\n<li><strong>Topic</strong> (one line):</li>\n<li><strong>My view</strong> (one sentence you'd defend, not a summary; for example, \"Hospital star ratings punish hospitals that serve poorer patients\", rather than \"An overview of star ratings\"):</li>\n<li><strong>One or two sources</strong> I'll read myself (a paper, a CMS or CDC methods page, a news investigation):</li>\n<li><strong>Why it matters for our projects</strong> (one sentence):</li>\n</ul>\n<span class=\"paragraph\">Good topics are ones a classmate's aggregator or app might run into. Some starting points (propose your own if you can):</span>\n<ul>\n<li>How CMS builds hospital star ratings, and why hospitals dispute them (week 4)</li>\n<li>Risk adjustment: does it make a comparison between hospitals fair? (week 5)</li>\n<li>Small numbers and suppression: what we lose when a cell is hidden (week 5)</li>\n<li>Model-based estimates like PLACES: what a county \"estimate\" is and isn't (week 6)</li>\n<li>The ecological fallacy in health data (week 6)</li>\n<li>Re-identification: how \"de-identified\" data has been traced back to people (week 7)</li>\n<li>HIPAA Safe Harbor vs. Expert Determination (week 7)</li>\n<li>An algorithm that under-served patients it was meant to help (Obermeyer et al., 2019) (week 9)</li>\n<li>A widely used sepsis prediction model, tested outside the hospitals that built it (week 9)</li>\n<li>What Pope Leo XIV's 2026 encyclical on AI, <em>Magnifica Humanitas</em>, asks of people who build and use these systems, tested against your own project (week 9)</li>\n<li>Where AI chat tools fail on health questions, and how anyone would know (week 10)</li>\n</ul></span>"
           }
         }
       ],
