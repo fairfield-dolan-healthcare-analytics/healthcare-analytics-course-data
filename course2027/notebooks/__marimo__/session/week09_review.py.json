@@ -1,0 +1,139 @@
+{
+  "version": "1",
+  "metadata": {
+    "marimo_version": "0.25.2",
+    "script_metadata_hash": "62a427e74a478322afd28fb178140f78"
+  },
+  "cells": [
+    {
+      "id": "Hbol",
+      "code_hash": "7e19b36a249b5df516d7ca1e5e71647c",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "MJUe",
+      "code_hash": "fe0c4a1d7130b01e456fc19b2c48b72b",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<div style='display: flex;flex: 1;flex-direction: column;justify-content: flex-start;align-items: normal;flex-wrap: nowrap;gap: 0.5rem'><div style=\"border-top:4px solid #c8102e;padding-top:12px\"><b>Fairfield University \u00b7 Dolan School of Business</b><br>DATA 6900 \u00b7 Week 9 seminar companion \u00b7 15 minutes</div><span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"would-you-sign-this-board-slide\">Would you sign this board slide?</h1>\n<span class=\"paragraph\"><strong>\u201cOur network exceeded the 15% readmission threshold.\u201d</strong></span>\n<span class=\"paragraph\">You chair the quality committee. The board asks whether <strong>more than 15% of all\neligible discharges</strong> in Q1 had a readmission within 30 days. Above that threshold\nthe board opens a review. The draft slide reports <strong>20%</strong> and recommends a review.\nWould you sign it?</span>\n<span class=\"paragraph\">By the end you should be able to name the unit that gets one vote in a calculation,\nchallenge an AI draft with a second assistant, and defend your own decision.</span>\n<span class=\"paragraph\"><strong>Case file</strong> \u00b7 Fictional network, Q1 2026, complete follow-up. One row per hospital.\nEach eligible discharge belongs to one hospital and counts at most once in the\nnumerator. These are raw counts created for this exercise. The threshold is fictional.</span></span></div>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "vblA",
+      "code_hash": "3f98f61a838b78fac02c077b4048e5c3",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<div style='display: flex;flex: 1;flex-direction: column;justify-content: flex-start;align-items: normal;flex-wrap: nowrap;gap: 0.5rem'><marimo-ui-element object-id='vblA-2' random-id='1328390d-d08c-8e0f-c23d-a90998db6141'><marimo-table data-initial-value='[]' data-label='null' data-data='&quot;[{&#92;&quot;hospital&#92;&quot;:&#92;&quot;Alder&#92;&quot;,&#92;&quot;eligible&#92;&quot;:10,&#92;&quot;readmitted&#92;&quot;:3},{&#92;&quot;hospital&#92;&quot;:&#92;&quot;Birch&#92;&quot;,&#92;&quot;eligible&#92;&quot;:90,&#92;&quot;readmitted&#92;&quot;:9}]&quot;' data-total-rows='2' data-total-columns='3' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='false' data-page-size='10' data-field-types='[[&quot;hospital&quot;,[&quot;string&quot;,&quot;str&quot;]],[&quot;eligible&quot;,[&quot;integer&quot;,&quot;int64&quot;]],[&quot;readmitted&quot;,[&quot;integer&quot;,&quot;int64&quot;]]]' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='false' data-show-data-types='true' data-show-page-size-selector='false' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='[]' data-hidden-columns='[]' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element><marimo-ui-element object-id='vblA-0' random-id='05ce6c27-fc16-dee0-cd10-b861696832e7'><marimo-radio data-initial-value='null' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003eFirst vote&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-options='[&quot;Sign&quot;,&quot;Revise&quot;,&quot;Need more evidence&quot;]' data-inline='false' data-disabled='false'></marimo-radio></marimo-ui-element><marimo-ui-element object-id='vblA-1' random-id='a4fe2297-dff5-b443-01b6-bfb0e2243aab'><marimo-text-area data-initial-value='&quot;&quot;' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003eWhich rows or counts would you use? Why?&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-placeholder='&quot;&quot;' data-disabled='false' data-debounce='true' data-full-width='true'></marimo-text-area></marimo-ui-element></div>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "bkHC",
+      "code_hash": "a510524d6f3f95eaaee12b607a83aa69",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"1-see-whether-an-assistant-catches-it\">1 \u00b7 See whether an assistant catches it</h2>\n<span class=\"paragraph\">After voting, copy the case below into the AI built into molab (free, no API\nkey) or any chat you already use. Use only these fictional numbers. The draft\nis a teaching example. Your assistant may object to it straight away, or it\nmay go along with it. Save its actual answer either way.</span>\n<div class=\"language-text codehilite\"><pre><span></span><code>Synthetic Q1 2026 network. Complete 30-day follow-up. One row per hospital.\nEach eligible discharge counts once and has at most one counted readmission.\nDid more than 15% of eligible discharges have a readmission? If so, open a review.\nhospital,eligible,readmitted\nAlder,10,3\nBirch,90,9\n\nDraft Python: 100 * (case.readmitted / case.eligible).mean()\nSlide: 20% of eligible discharges had a readmission. Open a review.\n</code></pre></div>\n<blockquote>\n<span class=\"paragraph\">Explain the draft line by line. What gets equal weight? State the numerator\nand denominator. Give me a one-sentence board recommendation and the\nintermediate arithmetic so I can check it.</span>\n</blockquote>\n<h2 id=\"2-ask-a-second-assistant-to-challenge-it\">2 \u00b7 Ask a second assistant to challenge it</h2>\n<span class=\"paragraph\">Open a different assistant if you have one. Otherwise start a fresh chat.\nPaste the same case, plus the proposed code and claim if they changed.\nHold back the first chat's reasoning.</span>\n<blockquote>\n<span class=\"paragraph\">Review only. Try to disprove this recommendation. Compute the answer from\nthe original counts. Give a different question the draft could answer.\nShow one change to hospital volume that would test your reasoning.\nSeparate an observed error from a possible limitation. Do not edit files.</span>\n</blockquote>\n<span class=\"paragraph\">A fresh chat with the same assistant may repeat the same mistakes, and two\nassistants can agree and still be wrong. The check that counts is the one\nyou do yourself in step 3.</span>\n<span class=\"paragraph\"><strong>Offline option</strong> \u2014 one partner defends the draft while the other adds\nthe two columns by hand. Swap roles and check each other's work.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "lEQa",
+      "code_hash": "2224334a769a2424d48b496c30e4d9be",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<div style='display: flex;flex: 1;flex-direction: column;justify-content: flex-start;align-items: normal;flex-wrap: nowrap;gap: 0.5rem'><marimo-ui-element object-id='lEQa-0' random-id='d298485f-2a48-6601-5125-70f26082e2a7'><marimo-text-area data-initial-value='&quot;&quot;' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003eRecord the author&#x27;s claim and calculation&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-placeholder='&quot;&quot;' data-disabled='false' data-debounce='true' data-full-width='true'></marimo-text-area></marimo-ui-element><marimo-ui-element object-id='lEQa-1' random-id='743a210e-f150-4dcf-b167-24a48656cb1a'><marimo-text-area data-initial-value='&quot;&quot;' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003eWhat did the reviewer challenge? Record a claim you can check.&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-placeholder='&quot;&quot;' data-disabled='false' data-debounce='true' data-full-width='true'></marimo-text-area></marimo-ui-element><marimo-ui-element object-id='lEQa-2' random-id='28ddddc9-b215-e1fa-88d7-4e451fad36b7'><marimo-switch data-initial-value='false' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003eI have made my prediction. Compare the two calculations.&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-disabled='false'></marimo-switch></marimo-ui-element></div>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "PKri",
+      "code_hash": "c95d3e77bdd70b360505317bd4660b20",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Xref",
+      "code_hash": "c2ff87bf83ed6dbf469e212fb8b61548",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "SFPL",
+      "code_hash": "4dd6c8c06eb3e2d5d8cdc24109e3a40b",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "ancestor-stopped",
+          "evalue": "This cell wasn't run because an ancestor was stopped with `mo.stop`: ",
+          "traceback": []
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "BYtC",
+      "code_hash": "632ba01d6940889721c4a03ed5e1ad46",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<div style='display: flex;flex: 1;flex-direction: column;justify-content: flex-start;align-items: normal;flex-wrap: nowrap;gap: 0.5rem'><span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"4-make-the-call\">4 \u00b7 Make the call</h2>\n<span class=\"paragraph\">Return to the original 10 and 90 discharges. Answer without either chat open.\nFor your Week 9 sign-off, identify a step in your own project where someone\nmust choose the denominator. In Week 11, turn that choice into a question\nwhose answer you can check independently. Download your notes before leaving.</span></span><marimo-ui-element object-id='BYtC-0' random-id='36ec5a61-b34b-063d-be51-9da8c1660104'><marimo-text-area data-initial-value='&quot;&quot;' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003eSecond vote \u2014 write your corrected slide, arithmetic and decision.&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-placeholder='&quot;&quot;' data-disabled='false' data-debounce='true' data-full-width='true'></marimo-text-area></marimo-ui-element><marimo-ui-element object-id='BYtC-1' random-id='5b3014d5-15ff-7f87-9f13-600a259302a3'><marimo-text-area data-initial-value='&quot;&quot;' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003eWhat did you check yourself? What do you still trust? What won&#x27;t you sign, and who decides?&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-placeholder='&quot;&quot;' data-disabled='false' data-debounce='true' data-full-width='true'></marimo-text-area></marimo-ui-element></div>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "RGSE",
+      "code_hash": "52904e8273ef9101f8d4c7194b551ff4",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<marimo-ui-element object-id='RGSE-0' random-id='1bfeb68d-e796-526b-3a37-35db078f1cd6'><marimo-download data-initial-value='null' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003eDownload my review log&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-data='&quot;data:text/plain;base64,U3ludGhldGljIFExIDIwMjYgbmV0d29yay4gQ29tcGxldGUgMzAtZGF5IGZvbGxvdy11cC4gT25lIHJvdyBwZXIgaG9zcGl0YWwuCkVhY2ggZWxpZ2libGUgZGlzY2hhcmdlIGNvdW50cyBvbmNlIGFuZCBoYXMgYXQgbW9zdCBvbmUgY291bnRlZCByZWFkbWlzc2lvbi4KRGlkIG1vcmUgdGhhbiAxNSUgb2YgZWxpZ2libGUgZGlzY2hhcmdlcyBoYXZlIGEgcmVhZG1pc3Npb24/IElmIHNvLCBvcGVuIGEgcmV2aWV3Lgpob3NwaXRhbCxlbGlnaWJsZSxyZWFkbWl0dGVkCkFsZGVyLDEwLDMKQmlyY2gsOTAsOQoKRHJhZnQgUHl0aG9uOiAxMDAgKiAoY2FzZS5yZWFkbWl0dGVkIC8gY2FzZS5lbGlnaWJsZSkubWVhbigpClNsaWRlOiAyMCUgb2YgZWxpZ2libGUgZGlzY2hhcmdlcyBoYWQgYSByZWFkbWlzc2lvbi4gT3BlbiBhIHJldmlldy4KCkZpcnN0IHZvdGUg4oCUIHVuZGVjaWRlZAoKCgpBdXRob3Ig4oCUIAoKUmV2aWV3ZXIg4oCUIAoKTXkgZGVjaXNpb24g4oCUIAoKU2lnbi1vZmYg4oCUIA==&quot;' data-filename='&quot;week09-review.txt&quot;' data-disabled='false' data-lazy='false'></marimo-download></marimo-ui-element>"
+          }
+        }
+      ],
+      "console": []
+    }
+  ]
+}

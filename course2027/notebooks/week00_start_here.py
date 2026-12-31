@@ -106,7 +106,7 @@ def _(MOLAB, RED, mo):
         (6, "Prove", "Validate the use; how an app is built and published", "week06_validate_use.py"),
         (7, "Prove", "Compliance: public aggregate data vs. PHI", "week07_compliance.py"),
         (8, "Apps", "Midterm: app v1 on your aggregator", "week08_app_starter.py"),
-        (9, "Apps", "The human role (seminar)", None),
+        (9, "Apps", "The human role (seminar)", "week09_review.py"),
         (10, "Agent", "Let an agent query your aggregator", "week10_agent.py"),
         (11, "Agent", "Check the AI's answers", "week11_check_answers.py"),
         (12, "Agent", "Recency in practice", "week12_refresh.py"),
@@ -133,7 +133,8 @@ def _(MOLAB, RED, mo):
 
     def _week_card(n, theme, nb):
         brief = f"{MOLAB}briefs/week{n:02d}_brief.py"
-        buttons = (_button(f"{MOLAB}{nb}", "Open notebook", True) if nb else
+        label = "Optional seminar demo" if n == 9 else "Open notebook"
+        buttons = (_button(f"{MOLAB}{nb}", label, True) if nb else
                    '<span style="font-size:0.82rem;color:#6b6b6b;padding:5px 0;">No notebook this week</span>')
         return (
             '<div style="background:#fff;color:#1a1a1a;border:1px solid #e6e2dd;border-radius:10px;padding:14px 16px;'

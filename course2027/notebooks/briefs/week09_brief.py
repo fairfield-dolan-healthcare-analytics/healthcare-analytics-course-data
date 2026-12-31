@@ -46,7 +46,7 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    *No notebook this week:reading and discussion · [Course home](https://molab.marimo.io/github/fairfield-dolan-healthcare-analytics/healthcare-analytics-course-data/blob/main/course2027/notebooks/course_guide.py)*
+    *Optional seminar demo · Reading and discussion · [Course home](https://molab.marimo.io/github/fairfield-dolan-healthcare-analytics/healthcare-analytics-course-data/blob/main/course2027/notebooks/course_guide.py)*
     """)
     return
 

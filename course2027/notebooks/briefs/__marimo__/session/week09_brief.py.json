@@ -46,12 +46,12 @@
     },
     {
       "id": "bkHC",
-      "code_hash": "ac3d4cdeba37295f1e60f08a3656b022",
+      "code_hash": "9743fd1bc5515fbff745ab5116fa4ec2",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><em>No notebook this week:reading and discussion \u00b7 <a href=\"https://molab.marimo.io/github/fairfield-dolan-healthcare-analytics/healthcare-analytics-course-data/blob/main/course2027/notebooks/course_guide.py\" rel=\"noopener noreferrer\" target=\"_blank\">Course home</a></em></span></span>"
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><em>Optional seminar demo \u00b7 Reading and discussion \u00b7 <a href=\"https://molab.marimo.io/github/fairfield-dolan-healthcare-analytics/healthcare-analytics-course-data/blob/main/course2027/notebooks/course_guide.py\" rel=\"noopener noreferrer\" target=\"_blank\">Course home</a></em></span></span>"
           }
         }
       ],
